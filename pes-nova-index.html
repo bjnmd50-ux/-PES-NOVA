@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>PES NOVA | متجر الشحن</title>
+<style>
+:root{--bg:#08111f;--panel:#101f33;--line:#243b56;--blue:#35d7ff;--muted:#a9bbce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f8fc;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;background:#0d1929;border-bottom:1px solid var(--line);position:sticky;top:0}
+.logo{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:1px}.logo span{color:white}
+nav a{color:#d7e4f2;text-decoration:none;margin-right:16px;font-size:14px}
+.hero{padding:65px 18px 55px;text-align:center;background:radial-gradient(ellipse at top,#17446b 0%,#0b1b2d 45%,var(--bg) 78%)}
+.kicker{color:var(--blue);font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.2;margin:12px 0}.hero p{color:var(--muted);max-width:580px;margin:0 auto 25px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--blue);color:#061321;font-weight:bold;padding:12px 22px;cursor:pointer;text-decoration:none}
+section{padding:38px 6%;max-width:1100px;margin:auto}h2{text-align:center;margin:0 0 25px}h2 span{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card,.formbox,.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card{text-align:center}.coin{font-size:25px;color:var(--blue);font-weight:900;margin:10px}
+.card p,.muted{color:var(--muted);font-size:14px}
+.price{font-size:19px;font-weight:bold;margin:10px}
+form{max-width:600px;margin:auto}.field{margin:14px 0}label{display:block;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #38516d;background:#091626;color:white;font:inherit}
+input:focus,select:focus{outline:2px solid var(--blue)}
+.notice{background:#182b40;border-right:3px solid var(--blue);padding:12px;border-radius:8px;color:#c5d5e5;font-size:13px}
+.full{width:100%;font:inherit;font-weight:bold}
+footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+#status{margin-top:14px;color:var(--blue);text-align:center;white-space:pre-wrap}
+@media(max-width:520px){header{padding:14px 4%}nav a{margin-right:8px;font-size:12px}.hero{padding:48px 15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PES <span>NOVA</span></div>
+  <nav><a href="#packages">الباقات</a><a href="#order">اطلب الشحن</a><a href="#tasks">المهام</a></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="kicker">YOUR GAME. YOUR LEGEND.</div>
+    <h1>مرحباً بك في <span style="color:var(--blue)">PES NOVA</span></h1>
+    <p>واجهة متجر تجريبية لطلبات شحن eFootball، مع نظام مهام ومكافآت للاعبين.</p>
+    <a class="btn" href="#packages">استعرض الباقات</a>
+  </div>
+
+  <section id="packages">
+    <h2>باقات <span>الشحن</span></h2>
+    <div class="grid">
+      <article class="card"><h3>الباقة الأولى</h3><div class="coin">كوينز</div><p>أدخل تفاصيل الباقة والسعر عند تجهيز المتجر.</p><div class="price">السعر يحدد لاحقاً</div><button class="btn" onclick="selectPackage('الباقة الأولى')">اختيار الباقة</button></article>
+      <article class="card"><h3>الباقة الثانية</h3><div class="coin">كوينز</div><p>أدخل تفاصيل الباقة والسعر عند تجهيز المتجر.</p><div class="price">السعر يحدد لاحقاً</div><button class="btn" onclick="selectPackage('الباقة الثانية')">اختيار الباقة</button></article>
+      <article class="card"><h3>الباقة الثالثة</h3><div class="coin">كوينز</div><p>أدخل تفاصيل الباقة والسعر عند تجهيز المتجر.</p><div class="price">السعر يحدد لاحقاً</div><button class="btn" onclick="selectPackage('الباقة الثالثة')">اختيار الباقة</button></article>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2>إنشاء <span>طلب شحن</span></h2>
+    <div class="formbox">
+      <form id="orderForm">
+        <div class="field"><label for="customer">اسم العميل</label><input id="customer" required maxlength="70" placeholder="اكتب اسمك"></div>
+        <div class="field"><label for="email">بريد التواصل الإلكتروني</label><input id="email" type="email" required placeholder="name@example.com"></div>
+        <div class="field"><label for="pack">الباقة المطلوبة</label><select id="pack"><option>الباقة الأولى</option><option>الباقة الثانية</option><option>الباقة الثالثة</option></select></div>
+        <div class="field"><label for="quantity">الكمية المطلوبة / ملاحظات</label><input id="quantity" maxlength="120" placeholder="اكتب كمية الكوينز أو تفاصيل الطلب"></div>
+        <div class="field"><label for="payment">طريقة الدفع المفضلة</label><select id="payment"><option>تحويل بنكي</option><option>محفظة إلكترونية</option></select></div>
+        <div class="notice">لأمانك، لا تدخل كلمة مرور حساب اللعبة أو رمز التحقق أو بيانات تسجيل الدخول. استخدم فقط وسيلة شحن رسمية وآمنة.</div>
+        <p class="muted">هذه نسخة واجهة أولية. إرسال الطلبات وحفظها يحتاج ربطاً بخدمة خلفية آمنة وإعداد بريد المتجر.</p>
+        <button class="btn full" type="submit">تجهيز الطلب</button>
+        <div id="status" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <h2>المهام و<span>المكافآت</span></h2>
+    <div class="grid">
+      <div class="info"><h3>🧩 لغز اليوم</h3><p class="muted">سيتم إضافة الألغاز اليومية بعد ربط نظام المهام.</p></div>
+      <div class="info"><h3>🎁 مكافآت اللاعبين</h3><p class="muted">يمكنك لاحقاً إضافة نقاط ومكافآت شحن مجانية ومراجعتها يدوياً من لوحة الإدارة.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="logo">PES NOVA</div><p>واجهة تجريبية غير تابعة لشركة KONAMI.</p><p>© PES NOVA</p></footer>
+<script>
+function selectPackage(name){document.getElementById('pack').value=name;document.getElementById('order').scrollIntoView({behavior:'smooth'});}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const data={
+    customer:document.getElementById('customer').value.trim(),
+    email:document.getElementById('email').value.trim(),
+    package:document.getElementById('pack').value,
+    quantity:document.getElementById('quantity').value.trim(),
+    payment:document.getElementById('payment').value
+  };
+  document.getElementById('status').textContent=
+    'تم تجهيز بيانات الطلب على هذا الجهاز فقط. لم يتم إرسالها أو حفظها على خادم.\\n'+
+    'للتفعيل الفعلي، يجب ربط النموذج بخادم آمن وبريد المتجر.';
+  console.log('Demo order (no credentials):',data);
+});
+</script>
+</body>
+</html>
